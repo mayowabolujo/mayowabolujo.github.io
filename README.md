@@ -1,4 +1,4 @@
-# Oluwamayowa Bolujo
+# Mayowa Bolujo
 
 [Portfolio](https://mayowabolujo.github.io/) · [Engineering notes](PROJECTS.md) · [Synthetic ML experiment](revalue/README.md)
 

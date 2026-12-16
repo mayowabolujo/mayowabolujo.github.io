@@ -1,6 +1,6 @@
 # ReValue AI | Synthetic baseline
 
-An AI-assisted portfolio extension of a proposal by Oluwamayowa Bolujo and Rostislav Sorokin for SEA100. The original project proposed a system. This new experiment tests the evaluation workflow on invented records. No EcoFlow or customer data is used.
+An AI-assisted portfolio extension of a proposal by Mayowa Bolujo and Rostislav Sorokin for SEA100. The original project proposed a system. This new experiment tests the evaluation workflow on invented records. No EcoFlow or customer data is used.
 
 ## Reproduce
 
