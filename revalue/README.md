@@ -2,6 +2,8 @@
 
 An AI-assisted portfolio extension of a proposal by Mayowa Bolujo and Rostislav Sorokin for SEA100. The original project proposed a system. This new experiment tests the evaluation workflow on invented records. No EcoFlow or customer data is used.
 
+[Read the repair study](https://mayowabolujo.github.io/work/repair/) · [Try the break-even calculation](https://mayowabolujo.github.io/?demo=revalue#work)
+
 ## Reproduce
 
 Use Python 3.12 in a fresh virtual environment. Run from this directory.

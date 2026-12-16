@@ -2,7 +2,7 @@
 
 [Portfolio](https://mayowabolujo.github.io/) · [Technical inventory](PROJECTS.md) · [Python baseline and tests](revalue/README.md)
 
-I’m a software engineering student at Seneca Polytechnic in Toronto, learning machine learning after working in electronics service in Lagos. This portfolio includes three engineering notes.
+I’m a software engineering student at Seneca Polytechnic in Toronto, working toward a career in machine learning after servicing electronics in Lagos. This portfolio includes three engineering notes.
 
 - [The missing first sample](https://mayowabolujo.github.io/work/circuit/) compares a C++ simulation with an ideal circuit.
 - [What is a repair worth?](https://mayowabolujo.github.io/work/repair/) separates a collaborative proposal, an interactive calculation and a synthetic model.
@@ -15,4 +15,4 @@ I’m a software engineering student at Seneca Polytechnic in Toronto, learning 
 3. Run `python editor/build.py` then `python -m http.server 8000`. Review the [local preview](http://localhost:8000/editor/preview.html) and run its checks. Test keyboard focus, reduced motion, links and the résumé. Check the new page at phone width. Remove obsolete output folders when retiring a slug.
 4. Commit the edited files together with generated HTML and sitemap. GitHub Pages serves the root of main directly. No server runtime, database, API key or paid service is needed. For a rollback, revert the change in a new commit.
 
-The chart reads 1,000 recorded samples. Repair breaks even at $220. A $15 receipt with both items taxable totals $16.95. See [project notes](PROJECTS.md) for limits and authorship. Original coursework stays private. I used AI assistance for code and art direction. My portrait is a studio-style edit of my photograph. The skyline and architecture are illustrations. Self-hosted font licences are in assets.
+The chart reads 1,000 recorded samples. Repair breaks even at $220. A $15 receipt with both items taxable totals $16.95. See [project notes](PROJECTS.md) for limits and authorship. Original coursework stays private. Self-hosted font licences are in assets.

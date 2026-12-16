@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>Layout review · Mayowa Bolujo</title>
 <style>body{margin:0;background:#39322d;color:white;font:14px/1.4 system-ui}nav{padding:8px;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}a{color:white}main{display:flex;gap:10px}iframe{border:0;transform-origin:0 0}output{display:block;padding:10px;overflow-wrap:anywhere}</style></head>
-<body><nav><a href="?home">Portfolio</a><a href="?links">Calling card</a><a href="?circuit">Circuit</a><a href="?repair">Repair</a><a href="?evaluation">Azure ML</a><button>Check layouts and interactions</button></nav>
+<body><nav><a href="?home">Portfolio</a><a href="?links">Calling card</a><a href="?circuit">Circuit</a><a href="?repair">Repair</a><a href="?evaluation">Azure ML</a><button>Check layouts and interactions</button><button id="audit">Check published URLs</button></nav>
 <main></main><output aria-live="polite"></output>
 <script>
 const pages={home:'../',links:'../links/',circuit:'../work/circuit/',repair:'../work/repair/',evaluation:'../work/evaluation/'}
@@ -9,7 +9,7 @@ function frame(w,h,s,url){
  const wrap=document.createElement('div'),f=document.createElement('iframe')
  wrap.style.cssText='width:'+w*s+'px;height:'+h*s+'px;overflow:hidden'
  f.width=w;f.height=h;f.style.transform='scale('+s+')';f.title=url+' at '+w+' pixels'
- wrap.append(f);main.append(wrap);f.src=url+'?review=2';return f
+ wrap.append(f);main.append(wrap);f.src=url+'?review=3';return f
 }
 const scale=Math.min((innerWidth-12)/1830,(innerHeight-108)/905,1)
 frame(1440,900,scale,src);frame(390,844,scale,src)
@@ -19,7 +19,7 @@ document.querySelector('button').onclick=async function(){
  const check=(condition,text)=>{if(!condition)fails.push(text)}
  for(const [key,url] of Object.entries(pages)){
   log.textContent='Checking '+key+'…'
-  await new Promise(resolve=>{view.onload=resolve;view.src=url+'?review=2'})
+  await new Promise(resolve=>{view.onload=resolve;view.src=url+'?review=3'})
   const d=view.contentDocument,q=sel=>d.querySelector(sel),all=sel=>Array.from(d.querySelectorAll(sel))
   await d.fonts.ready
   for(const width of [320,360,390,414,600,768,820,1024,1280,1440,1920]){
@@ -39,4 +39,4 @@ document.querySelector('button').onclick=async function(){
  view.parentNode.remove();this.disabled=false
  log.textContent=fails.length?fails.join(' · '):'Passed 5 pages at 11 widths (320–1920 px), link target sizes, eager images, mobile menu and 4 demo checks.'
 }
-</script></body></html>
+</script><script src="checks.js"></script></body></html>

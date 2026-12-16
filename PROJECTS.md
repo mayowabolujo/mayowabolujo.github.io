@@ -1,4 +1,4 @@
-# Selected engineering work
+# Mayowa Bolujo · Selected engineering work
 
 [Try the interactive workbench](https://mayowabolujo.github.io/#work). The public examples are summaries, simulation output and browser adaptations. Original assessed code, supplied files, team submissions and personal identifiers stay private.
 
@@ -19,3 +19,7 @@ The [simulated samples](assets/samples.js) are ordered by time in seconds, sourc
 - **Penguin clustering.** K-means produced groups of 31, 33 and 39 observations from measurements. To assess alignment with species, compare the clusters to labels held out of training.
 - **Mushroom classification.** At a threshold of 0.5, both classifiers matched all 2,437 validation labels. Check for overlap across splits before making claims about generalisation. These results cannot determine food safety.
 - **ReValue AI.** A team proposal for comparing repair with component recovery. The separate [Python baseline](revalue/README.md) and tests were developed with AI assistance. They use invented data. No employer or customer data enters the project.
+
+## Further reading
+
+[Parallel RLC and startup error](https://mayowabolujo.github.io/work/circuit/) · [Model evaluation](https://mayowabolujo.github.io/work/evaluation/) · [The repair decision](https://mayowabolujo.github.io/work/repair/)
