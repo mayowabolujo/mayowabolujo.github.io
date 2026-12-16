@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mayowabolujo.github.io/sitemap.xml

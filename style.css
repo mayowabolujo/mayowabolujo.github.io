@@ -84,3 +84,5 @@ nav{border:0}
 nav .resume{color:white;text-shadow:0 1px 4px #000,0 0 10px #1b0d04}
 @media(max-width:760px){.portrait{object-position:94% center;top:25px;height:61%;mask-image:linear-gradient(transparent 0%,black 9%,black 69%,transparent 100%)}.skyline img{height:38vw;object-fit:cover}.skyline figcaption{font-size:7vw}}
 @media(min-width:500px) and (max-width:760px){.portrait{object-position:82% 15%}}
+.reading{margin-top:7vw}.reading h3{padding:14px 0 26px}.reading a{display:grid;grid-template-columns:34% auto 30px;align-items:center;text-decoration:none;gap:16px;border-top:1px solid #674e3e;padding:24px 0}.reading a:last-child{border-bottom:1px solid #674e3e}.reading a span{font:clamp(28px,3vw,58px)/1.08 Literary,Georgia,serif;letter-spacing:-.035em}.reading a small,.reading b,.reading a:hover{color:var(--accent)}.reading b{font-weight:400;text-align:right}
+@media(max-width:860px){.reading{margin-top:65px}.reading a{grid-template-columns:auto 24px;gap:10px}.reading a small{grid-column:1/-1}}

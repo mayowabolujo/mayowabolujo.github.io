@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>Layout review · Mayowa Bolujo</title>
+<style>body{margin:0;background:#39322d;color:white;font:14px/1.4 system-ui}nav{padding:8px;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}a{color:white}main{display:flex;gap:10px}iframe{border:0;transform-origin:0 0}output{display:block;padding:10px;overflow-wrap:anywhere}</style></head>
+<body><nav><a href="?home">Portfolio</a><a href="?links">Calling card</a><a href="?circuit">Circuit</a><a href="?repair">Repair</a><a href="?evaluation">Azure ML</a><button>Check layouts and interactions</button></nav>
+<main></main><output aria-live="polite"></output>
+<script>
+const pages={home:'../',links:'../links/',circuit:'../work/circuit/',repair:'../work/repair/',evaluation:'../work/evaluation/'}
+const src=pages[location.search.slice(1)]||pages.home,main=document.querySelector('main'),log=document.querySelector('output')
+function frame(w,h,s,url){
+ const wrap=document.createElement('div'),f=document.createElement('iframe')
+ wrap.style.cssText='width:'+w*s+'px;height:'+h*s+'px;overflow:hidden'
+ f.width=w;f.height=h;f.style.transform='scale('+s+')';f.title=url+' at '+w+' pixels'
+ wrap.append(f);main.append(wrap);f.src=url;return f
+}
+const scale=Math.min((innerWidth-12)/1830,(innerHeight-108)/905,1)
+frame(1440,900,scale,src);frame(390,844,scale,src)
+document.querySelector('button').onclick=async function(){
+ this.disabled=true
+ const fails=[],view=frame(320,844,.01,src)
+ const check=(condition,text)=>{if(!condition)fails.push(text)}
+ for(const [key,url] of Object.entries(pages)){
+  log.textContent='Checking '+key+'…'
+  await new Promise(resolve=>{view.onload=resolve;view.src=url})
+  const d=view.contentDocument,q=sel=>d.querySelector(sel),all=sel=>Array.from(d.querySelectorAll(sel))
+  await d.fonts.ready
+  for(const width of [320,360,390,414,600,768,820,1024,1280,1440,1920]){
+   view.width=width
+   check(d.documentElement.scrollWidth<=width,key+' horizontal scroll at '+width)
+   if(key==='links')check(all('a').every(a=>a.offsetHeight>=48),key+' touch size at '+width)
+  }
+  check(all('img').every(i=>i.loading==='lazy'||i.naturalWidth>0),key+' image')
+  if(key==='home'){
+   view.width=390;q('#menu').click();check(!q('#mobile').hidden,'menu');q('#menu').click()
+   q('#sample').value=999;q('#sample').dispatchEvent(new Event('input'));check(q('#time').textContent==='99.9 ms','circuit time')
+   all('.choose button')[1].click();q('#even').click();check(!q('#revalue').hidden&&q('#verdict').textContent==='Equal net value','break even')
+   all('.choose button')[2].click();all('.datasets button')[1].click();check(q('#experiment').textContent.includes('93.0%'),'classification')
+   all('.choose button')[3].click();all('.receipt input')[1].click();check(q('#total').textContent==='Total $16.95','receipt')
+  }
+ }
+ view.parentNode.remove();this.disabled=false
+ log.textContent=fails.length?fails.join(' · '):'Passed 5 pages at 11 widths (320–1920 px), link target sizes, eager images, mobile menu and 4 demo checks.'
+}
+</script></body></html>

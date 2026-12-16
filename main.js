@@ -62,3 +62,6 @@ sample.oninput=()=>{
  sample.setAttribute('aria-valuetext','Sample '+(n+1)+', total '+row[5].toFixed(4)+' amperes')
 }
 sample.oninput()
+const requested = new URLSearchParams(location.search).get('demo')
+const selected = projects.findIndex(b => b.getAttribute('aria-controls') === requested)
+if (selected >= 0) selectProject(selected)
