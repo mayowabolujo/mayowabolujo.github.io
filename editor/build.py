@@ -37,23 +37,28 @@ for number,n in enumerate(notes,1):
     action = '<a href="../../?demo='+n['demo']+'#work">Try the demonstration ↗</a>' if n.get('demo') else ''
     if n.get('source'):
         action += f'<a href="{escape(n["source"])}">Read the experiment and tests ↗</a>'
+    image = escape(n.get('image','assets/share.jpg'))
+    alt = escape(n.get('alt','Portrait of Mayowa Bolujo'))
+    graphic = f'<figure><a href="../../{image}"><img src="../../{image}" alt="{alt}" width="1200" height="630" loading="lazy"></a><figcaption>{alt} <a href="../../{image}">Full size ↗</a></figcaption></figure>' if n.get('image') else ''
     article = {'@context':'https://schema.org','@type':'Article','headline':n['title'],
                'mainEntityOfPage':url,'url':url,'description':n['lead'],'inLanguage':'en-CA',
                'author':{'@type':'Person','@id':profile['@id'],'name':profile['name'],'url':base},
                'isPartOf':{'@type':'WebSite','@id':base+'#site','url':base,'name':'Mayowa Bolujo'}}
+    if n.get('image'):
+        article['image'] = base+n['image']
     (folder/'index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="author" content="Mayowa Bolujo"><meta name="description" content="{lead}">
 <link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:type" content="article">
-<meta property="og:url" content="{url}"><meta property="og:description" content="{lead}"><meta property="og:image" content="{base}assets/share.jpg">
-<meta property="og:image:alt" content="Portrait of Mayowa Bolujo"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{url}"><meta property="og:description" content="{lead}"><meta property="og:image" content="{base}{image}">
+<meta property="og:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{lead}">
-<meta name="twitter:image" content="{base}assets/share.jpg"><meta property="og:site_name" content="Mayowa Bolujo">
+<meta name="twitter:image" content="{base}{image}"><meta property="og:site_name" content="Mayowa Bolujo">
 <script type="application/ld+json">{json.dumps(article,ensure_ascii=False)}</script>
 <link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="../study.css"></head>
 <body><nav><a href="../../"><img src="../../assets/mb.svg" alt="">Mayowa Bolujo</a><a href="../../#work">All work</a></nav>
 <main><header><small>{number:02} &nbsp; / &nbsp; {label}</small><h1>{heading}</h1><p>{lead}</p><div class="byline">By <a href="../../" rel="author">Mayowa Bolujo</a></div></header>
-<div class="numbers">{figures}</div>{prose}<div class="action">{action}</div>
+<div class="numbers">{figures}</div>{graphic}{prose}<div class="action">{action}</div>
 </main><footer><small>Next study</small><a href="../{more['slug']}/">{escape(more['title'])} ↗</a></footer></body></html>''','utf-8')
 fields = {**data, **data['links'], 'schema':json.dumps(schema,ensure_ascii=False),
           'notes':'<div class="reading"><h3>Engineering <i>notes</i></h3>'+''.join(rows)+'</div>'}
