@@ -1,7 +1,7 @@
 """Build public HTML using the Python standard library. Run with python editor/build.py."""
 from pathlib import Path
 from html import escape
-import json, re
+import json, re, hashlib
 editor = Path(__file__).resolve().parent
 root = editor.parent
 base = 'https://mayowabolujo.github.io/'
@@ -18,6 +18,7 @@ schema = {'@context':'https://schema.org','@type':'ProfilePage','url':base,'main
           'name':'Mayowa Bolujo | Software Engineering, Machine Learning & Applied AI',
           'isPartOf':{'@type':'WebSite','@id':base+'#site','name':'Mayowa Bolujo','url':base}}
 notes = data['notes']
+style_version = hashlib.sha256((root/'work/study.css').read_bytes()).hexdigest()[:10]
 urls = [base]
 rows = []
 for number,n in enumerate(notes,1):
@@ -39,7 +40,7 @@ for number,n in enumerate(notes,1):
         action += f'<a href="{escape(n["source"])}">Read the experiment and tests ↗</a>'
     image = escape(n.get('image','assets/share.jpg'))
     alt = escape(n.get('alt','Portrait of Mayowa Bolujo'))
-    graphic = f'<figure><a href="../../{image}"><img src="../../{image}" alt="{alt}" width="1200" height="630" loading="lazy"></a><figcaption>{alt} <a href="../../{image}">Full size ↗</a></figcaption></figure>' if n.get('image') else ''
+    graphic = f'<figure><a href="../../{image}"><img src="../../{image}" alt="{alt}" width="1200" height="630" style="display:block;width:100%;height:auto" loading="lazy"></a><figcaption>{alt} <a href="../../{image}">Full size ↗</a></figcaption></figure>' if n.get('image') else ''
     article = {'@context':'https://schema.org','@type':'Article','headline':n['title'],
                'mainEntityOfPage':url,'url':url,'description':n['lead'],'inLanguage':'en-CA',
                'author':{'@type':'Person','@id':profile['@id'],'name':profile['name'],'url':base},
@@ -55,7 +56,7 @@ for number,n in enumerate(notes,1):
 <meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{lead}">
 <meta name="twitter:image" content="{base}{image}"><meta property="og:site_name" content="Mayowa Bolujo">
 <script type="application/ld+json">{json.dumps(article,ensure_ascii=False)}</script>
-<link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="../study.css"></head>
+<link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="../study.css?v={style_version}"></head>
 <body><nav><a href="../../"><img src="../../assets/mb.svg" alt="">Mayowa Bolujo</a><a href="../../#work">All work</a></nav>
 <main><header><small>{number:02} &nbsp; / &nbsp; {label}</small><h1>{heading}</h1><p>{lead}</p><div class="byline">By <a href="../../" rel="author">Mayowa Bolujo</a></div></header>
 <div class="numbers">{figures}</div>{graphic}{prose}<div class="action">{action}</div>
